@@ -13,7 +13,44 @@ datasource db {
 }
 
 model Profile {
-  id          String  @id @default(cuid())
+  id          String       @id @default(cuid())
+  name        String
+  skills      Skill[]
+  experiences Experience[]
+  projects    Project[]
+  description String?
+  github      String?
+  linkedin    String?
+}
+
+model Skill {
+  id   String   @id @default(cuid())
+  name String   @unique
+  tags String[]
+
+  profiles Profile[]
+}
+
+model Experience {
+  id           String    @id @default(cuid())
+  title        String
+  company      String
+  startDate    DateTime
+  endDate      DateTime?
+  description  String?
+  achievements String[]
+
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id])
+}
+
+model Project {
+  id          String    @id @default(cuid())
   name        String
   description String?
+  startDate   DateTime
+  endDate     DateTime?
+  url         String?
+
+  profiles Profile[]
 }
