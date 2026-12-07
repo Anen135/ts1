@@ -1,7 +1,4 @@
 {
-    "project-scopes.enabled": true,
-    "project-scopes.activeScope": "Development",
-
     "project-scopes.globalExclude": {
         "**/.git": true,
         "**/node_modules": true,
@@ -11,22 +8,23 @@
 
     "project-scopes.scopes": {
         "base": {
-            "included": [],
+            "included": ["."],
             "excluded": []
         },
         "Development": {
-            "root": "ts1",
             "included": [
                 "src",
                 "todo.md"
             ],
-            "excluded": []
+            "excluded": ["src/generated"]
         },
         "Database": {
             "included": [
                 "prisma",
+                "src/prisma",
                 "prisma7.config.ts",
-                ".env"
+                ".env",
+                ".env.example"
             ],
             "excluded": []
         },
@@ -42,7 +40,8 @@
         },
         "Testing": {
             "included": [
-                "src",
+                "src/profile/profile.resolver.spec.ts",
+                "src/profile/profile.service.spec.ts",
                 "test",
                 "vitest.config.ts",
                 "vitest.config.e2e.ts"
@@ -51,6 +50,7 @@
         },
         "Configuration": {
             "included": [
+                ".vscode",
                 "tsconfig.json",
                 "tsconfig.build.json",
                 "nest-cli.json",

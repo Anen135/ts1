@@ -16,7 +16,7 @@ import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin
       graphiql: false,
     }),
     ConfigModule.forRoot({ isGlobal: true }),
-    PrismaModule
+    PrismaModule,
   ],
 })
 export class AppModule {}
