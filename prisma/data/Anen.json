@@ -1,0 +1,47 @@
+{
+  "profile": {
+    "id": "main-profile",
+    "name": "Roman",
+    "description": "Backend developer",
+    "github": "https://github.com/username",
+    "linkedin": null
+  },
+
+  "skills": [
+    {
+      "name": "TypeScript",
+      "tags": ["Backend", "JavaScript"]
+    },
+    {
+      "name": "PostgreSQL",
+      "tags": ["Database", "SQL"]
+    },
+    {
+      "name": "Docker",
+      "tags": ["DevOps"]
+    }
+  ],
+
+  "experiences": [
+    {
+      "id": "experience-1",
+      "company": "Example Company",
+      "title": "Backend Developer",
+      "startDate": "2025-01-01",
+      "endDate": null,
+      "description": "Описание работы",
+      "achievements": ["Разработка API", "Оптимизация запросов"]
+    }
+  ],
+
+  "projects": [
+    {
+      "id": "project-1",
+      "name": "Portfolio API",
+      "description": "Backend-визитка на NestJS",
+      "startDate": "2026-01-01",
+      "endDate": null,
+      "url": "https://github.com/username/project"
+    }
+  ]
+}
