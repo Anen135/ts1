@@ -1,0 +1,75 @@
+{
+    "project-scopes.enabled": true,
+    "project-scopes.activeScope": "Development",
+
+    "project-scopes.globalExclude": {
+        "**/.git": true,
+        "**/node_modules": true,
+        "**/dist": true,
+        "**/*.tsbuildinfo": true
+    },
+
+    "project-scopes.scopes": {
+        "base": {
+            "included": [],
+            "excluded": []
+        },
+        "Development": {
+            "root": "ts1",
+            "included": [
+                "src",
+                "todo.md"
+            ],
+            "excluded": []
+        },
+        "Database": {
+            "included": [
+                "prisma",
+                "prisma7.config.ts",
+                ".env"
+            ],
+            "excluded": []
+        },
+        "Infrastructure": {
+            "included": [
+                "compose.yaml",
+                "package.json",
+                "package-lock.json",
+                ".env",
+                ".env.example"
+            ],
+            "excluded": []
+        },
+        "Testing": {
+            "included": [
+                "src",
+                "test",
+                "vitest.config.ts",
+                "vitest.config.e2e.ts"
+            ],
+            "excluded": []
+        },
+        "Configuration": {
+            "included": [
+                "tsconfig.json",
+                "tsconfig.build.json",
+                "nest-cli.json",
+                ".oxlintrc.json",
+                ".prettierrc",
+                ".gitignore",
+                ".gitattributes"
+            ],
+            "excluded": []
+        },
+        "AI Agents": {
+            "included": [
+                ".agents",
+                ".claude",
+                ".windsurf",
+                "AGENTS.md",
+                "skills-lock.json"
+            ],
+            "excluded": []
+        }
+    }
+}

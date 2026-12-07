@@ -4,8 +4,17 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  importFileExtension = "ts"
+}
+
+generator nestgraphql {
+  provider        = "prisma-nestjs-graphql"
+  output          = "../src/generated/graphql"
+  importExtension = "ts"
+  emitBlocks      = ["models", "enums"]
+  noTypeId        = true
 }
 
 datasource db {

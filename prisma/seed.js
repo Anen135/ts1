@@ -1,83 +1,18 @@
 import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from '../src/generated/prisma/client.js';
+import { PrismaClient } from '../src/generated/prisma/client.ts';
 import 'dotenv/config';
 import anen from './data/Anen.json' with { type: 'json' };
 
-const seedData: SeedData = anen;
-
-export type ProfileSeedData = {
-  id: string;
-  name: string;
-  description: string | null;
-  github: string | null;
-  linkedin: string | null;
-};
-
-export type SkillSeedData = {
-  name: string;
-  tags: string[];
-};
-
-export type ExperienceSeedData = {
-  id: string;
-  title: string;
-  company: string;
-  startDate: string;
-  endDate: string | null;
-  description: string | null;
-  achievements: string[];
-};
-
-export type ProjectSeedData = {
-  id: string;
-  name: string;
-  description: string | null;
-  startDate: string;
-  endDate: string | null;
-  url: string | null;
-};
-
-export type SeedData = {
-  profile: ProfileSeedData;
-  skills: SkillSeedData[];
-  experiences: ExperienceSeedData[];
-  projects: ProjectSeedData[];
-};
-
 class ProfileSeedBuilder {
-  private profile?: ProfileSeedData;
-  private skills: SkillSeedData[] = [];
-  private experiences: ExperienceSeedData[] = [];
-  private projects: ProjectSeedData[] = [];
+  constructor(prisma) { this.prisma = prisma; }
+  with = (property, value) => { this[property] = value; return this; }
 
-  constructor(private readonly prisma: PrismaClient) {}
-
-  withProfile(profile: ProfileSeedData): this {
-    this.profile = profile;
-    return this;
-  }
-
-  withSkills(skills: SkillSeedData[]): this {
-    this.skills = skills;
-    return this;
-  }
-
-  withExperiences(experiences: ExperienceSeedData[]): this {
-    this.experiences = experiences;
-    return this;
-  }
-
-  withProjects(projects: ProjectSeedData[]): this {
-    this.projects = projects;
-    return this;
-  }
-
-  async execute(): Promise<void> {
+  async execute() {
     if (!this.profile) {
       throw new Error('Profile is required');
     }
 
-    const profile = this.profile;
+    const {profile} = this;
     await this.prisma.$transaction(async (tx) => {
       await tx.experience.deleteMany();
       await tx.profile.deleteMany();
@@ -156,20 +91,22 @@ class ProfileSeedBuilder {
   }
 }
 
-const prisma = new PrismaClient({
-  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
-});
 
-new ProfileSeedBuilder(prisma)
-  .withProfile(seedData.profile)
-  .withSkills(seedData.skills)
-  .withExperiences(seedData.experiences)
-  .withProjects(seedData.projects)
-  .execute()
-  .catch((error) => {
-    console.error(error);
-    process.exitCode = 1;
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+function main(profile) {
+  const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }), });
+  new ProfileSeedBuilder(prisma)
+    .with('profile', profile.profile)
+    .with('skills', profile.skills)
+    .with('experiences', profile.experiences)
+    .with('projects', profile.projects)
+    .execute()
+    .catch((error) => {
+      console.error(error);
+      process.exitCode = 1;
+    })
+    .finally(async () => {
+      await prisma.$disconnect();
+    });
+}
+
+main(anen);
