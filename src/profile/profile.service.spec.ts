@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { PrismaService } from '../prisma/prisma.service.js';
+import { ProfileRepository } from './profile.repository.js';
 import { ProfileService } from './profile.service.js';
 
 describe('ProfileService', () => {
@@ -10,12 +10,13 @@ describe('ProfileService', () => {
       providers: [
         ProfileService,
         {
-          provide: PrismaService,
+          provide: ProfileRepository,
           useValue: {
-            profile: {
-              findMany: vi.fn(),
-              findUnique: vi.fn(),
-            },
+            findAll: vi.fn(),
+            findById: vi.fn(),
+            findSkillsByProfileId: vi.fn(),
+            findExperiencesByProfileId: vi.fn(),
+            findProjectsByProfileId: vi.fn(),
           },
         },
       ],

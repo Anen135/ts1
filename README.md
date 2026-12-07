@@ -44,6 +44,52 @@ $ npm run start:dev
 $ npm run start:prod
 ```
 
+## GraphQL relation loading
+
+The `profile` and `profiles` queries read profile records through `ProfileRepository`. The
+`@ResolveField()` handlers for `skills`, `experiences`, and `projects` load each relation only
+when the client selects that field. This keeps requests for basic profile fields to one SQL
+read and avoids loading all three collections for every request.
+
+Each relation handler uses Prisma's fluent API, for example
+`profile.findUniqueOrThrow({ where: { id } }).skills()`. Prisma Client batches compatible
+lookups for the same relation across profiles. In this application, each selected relation
+added two SQL reads in the tests below, one for the grouped profile lookup and one for the
+related records. The built-in batching meets the needs of these queries, so the application
+uses the Prisma Client instance it already has. [Prisma guide to query optimization](https://www.prisma.io/docs/orm/v7/prisma-client/queries/advanced/query-optimization-performance)
+
+The following query returned three relations for each profile:
+
+```graphql
+query ProfilesWithRelations {
+  profiles {
+    id
+    skills {
+      name
+    }
+    experiences {
+      id
+    }
+    projects {
+      id
+    }
+  }
+}
+```
+
+SQL reads per GraphQL request, measured on a temporary local database with related data:
+
+| Fields selected in `profiles` | 1 profile | 25 profiles | 100 profiles |
+| ----------------------------- | --------: | ----------: | -----------: |
+| `id` only                     |         1 |           1 |            1 |
+| `id` and any one relation     |         3 |           3 |            3 |
+| `id` and all three relations  |         7 |           7 |            7 |
+
+The SQL read count stayed constant as the number of profiles grew in these tests. The
+amount of data read still depends on the number of profiles and related records. To repeat
+the measurement, temporarily enable `log: ['query']` in the Prisma Client options and
+compare the SQL reads for the same request against local datasets of different sizes.
+
 ## Run tests
 
 ```bash

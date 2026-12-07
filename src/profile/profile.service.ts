@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service.js';
+import { ProfileRepository } from './profile.repository.js';
 import type {
   Experience,
   Profile,
@@ -9,26 +9,25 @@ import type {
 
 @Injectable()
 export class ProfileService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly profileRepository: ProfileRepository) {}
+
   async getProfiles(): Promise<Profile[]> {
-    return await this.prisma.profile.findMany();
+    return this.profileRepository.findAll();
   }
 
   async getProfileById(id: string): Promise<Profile | null> {
-    return await this.prisma.profile.findUnique({ where: { id } });
+    return this.profileRepository.findById(id);
   }
 
   async getSkillsByProfileId(id: string): Promise<Skill[]> {
-    return this.prisma.profile.findUniqueOrThrow({ where: { id } }).skills();
+    return this.profileRepository.findSkillsByProfileId(id);
   }
 
   async getExperiencesByProfileId(id: string): Promise<Experience[]> {
-    return this.prisma.profile
-      .findUniqueOrThrow({ where: { id } })
-      .experiences();
+    return this.profileRepository.findExperiencesByProfileId(id);
   }
 
   async getProjectsByProfileId(id: string): Promise<Project[]> {
-    return this.prisma.profile.findUniqueOrThrow({ where: { id } }).projects();
+    return this.profileRepository.findProjectsByProfileId(id);
   }
 }
